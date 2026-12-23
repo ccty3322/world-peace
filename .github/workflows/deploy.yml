@@ -1,0 +1,25 @@
+name: Deploy to Unikraft Cloud
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Unikraft CLI
+        run: curl --proto '=https' --tlsv1.2 -fsSL https://unikraft.com/cli/install.sh | sh
+      - name: Login to Unikraft Cloud
+        env:
+          UKC_TOKEN: ${{ secrets.UKC_TOKEN }}
+        run: |
+          printf '%s' "$UKC_TOKEN" > /tmp/ukc-token
+          unikraft login --token /tmp/ukc-token
+      - name: Build image
+        run: unikraft build . --arch x86_64 --output ${{ vars.UKC_ORG }}/world-peace:latest
+      - name: Deploy instance
+        run: |
+          unikraft run --metro fra -m 256M -p 443:8080/tls+http \
+            --scale-to-zero policy=on,cooldown-time=1000 \
+            --image ${{ vars.UKC_ORG }}/world-peace:latest
