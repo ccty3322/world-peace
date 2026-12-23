@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>世界和平 · 珍惜生命 · 远离战争</title>
+<meta name="description" content="呼吁世界和平，珍惜生命，远离战争。">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    min-height:100vh; color:#123524; overflow-x:hidden; text-align:center;
+    background:linear-gradient(180deg,#dff5e3 0%,#b9e8c6 38%,#7fd6a4 72%,#3fae72 100%);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:56px 24px 120px; position:relative;
+  }
+  .sun { position:absolute; top:6%; right:10%; width:110px; height:110px; border-radius:50%;
+    background:radial-gradient(circle,#fffbe6 0%,#ffe98a 55%,rgba(255,233,138,0) 72%); }
+  .leaf { position:absolute; font-size:26px; opacity:.75; animation:fall linear infinite; pointer-events:none; }
+  @keyframes fall { 0%{transform:translateY(-8vh) rotate(0)} 100%{transform:translateY(108vh) rotate(340deg)} }
+  .dove { font-size:84px; line-height:1; filter:drop-shadow(0 10px 18px rgba(18,90,50,.25));
+    animation:float 4s ease-in-out infinite; position:relative; z-index:2; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-16px)} }
+  h1 { font-size:clamp(46px,10vw,84px); letter-spacing:.14em; margin:26px 0 12px; color:#0c5a34;
+    text-shadow:0 2px 0 rgba(255,255,255,.6); position:relative; z-index:2; }
+  .slogan { display:inline-block; font-size:clamp(20px,4.6vw,32px); letter-spacing:.32em; font-weight:700;
+    color:#fff; background:linear-gradient(90deg,#159947,#2fbf71); padding:12px 30px 12px 42px;
+    border-radius:999px; box-shadow:0 12px 28px rgba(12,110,60,.35); position:relative; z-index:2; }
+  .line { width:130px; height:3px; background:rgba(12,90,52,.45); border-radius:2px; margin:38px auto 30px; }
+  .intro { max-width:660px; font-size:17px; line-height:2.05; color:#1d4d33; position:relative; z-index:2; }
+  .cards { display:flex; flex-wrap:wrap; gap:18px; justify-content:center; margin-top:42px; max-width:900px; position:relative; z-index:2; }
+  .card { background:rgba(255,255,255,.78); border:1px solid rgba(21,153,71,.25); border-radius:20px;
+    padding:26px 28px; width:262px; backdrop-filter:blur(6px); box-shadow:0 14px 30px rgba(12,90,52,.16);
+    transition:transform .25s ease; }
+  .card:hover { transform:translateY(-6px); }
+  .card .icon { font-size:38px; }
+  .card h2 { font-size:20px; margin:12px 0 8px; color:#0c5a34; letter-spacing:.1em; }
+  .card p { font-size:14px; line-height:1.85; color:#33614a; }
+  footer { margin-top:54px; font-size:13px; color:#eafff1; letter-spacing:.22em; position:relative; z-index:2;
+    text-shadow:0 1px 6px rgba(12,90,52,.5); }
+  .langs { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:34px; position:relative; z-index:3; }
+  .langs button { border:1px solid rgba(21,153,71,.4); background:rgba(255,255,255,.8); color:#0c5a34;
+    padding:8px 16px; border-radius:999px; font-size:14px; cursor:pointer; font-family:inherit; }
+  .langs button.active { background:#159947; color:#fff; font-weight:700; }
+  .hills { position:absolute; left:0; right:0; bottom:0; width:100%; height:150px; pointer-events:none; }
+</style>
+</head>
+<body>
+  <div class="sun"></div>
+  <span class="leaf" style="left:6%;animation-duration:11s">🍃</span>
+  <span class="leaf" style="left:16%;animation-duration:14s;animation-delay:-4s">🌿</span>
+  <span class="leaf" style="left:82%;animation-duration:12s;animation-delay:-7s">🍃</span>
+  <span class="leaf" style="left:92%;animation-duration:15s;animation-delay:-2s">🌱</span>
+  <span class="leaf" style="left:48%;animation-duration:16s;animation-delay:-9s">🍃</span>
+  <div class="langs" id="langs"></div>
+  <div class="dove">🕊️</div>
+  <h1 id="title">世界和平</h1>
+  <div class="slogan" id="slogan">珍惜生命 · 远离战争</div>
+  <div class="line"></div>
+  <p class="intro" id="intro">每一个生命都值得被温柔以待。战争夺走的，是孩子的笑声、母亲的怀抱、家园的灯火；和平守护的，是每一个普通人平凡而珍贵的一生。愿绿色铺满大地，愿和平照亮人间。</p>
+  <div class="cards">
+    <div class="card"><div class="icon">🕊️</div><h2 id="c1t">呼吁和平</h2><p id="c1p">愿枪炮声停歇，愿对话代替对抗，让和平成为全人类共同的语言。</p></div>
+    <div class="card"><div class="icon">💚</div><h2 id="c2t">珍惜生命</h2><p id="c2p">生命只有一次。珍惜自己，也珍惜他人的生命，是文明最基本的底线。</p></div>
+    <div class="card"><div class="icon">🌍</div><h2 id="c3t">远离战争</h2><p id="c3p">没有谁是战争的赢家。远离战争，守护家园，让孩子在阳光下长大。</p></div>
+  </div>
+  <footer id="footer">PEACE FOR THE WORLD · 让和平照亮每一个角落</footer>
+  <svg class="hills" viewBox="0 0 1440 150" preserveAspectRatio="none">
+    <path d="M0,90 C240,30 480,130 720,80 C960,30 1200,120 1440,70 L1440,150 L0,150 Z" fill="rgba(20,130,70,.35)"/>
+    <path d="M0,120 C260,70 520,150 780,110 C1040,70 1240,140 1440,105 L1440,150 L0,150 Z" fill="rgba(10,95,50,.45)"/>
+  </svg>
+<script>
+const T={
+zh:{name:"中文",title:"世界和平",slogan:"珍惜生命 · 远离战争",intro:"每一个生命都值得被温柔以待。战争夺走的，是孩子的笑声、母亲的怀抱、家园的灯火；和平守护的，是每一个普通人平凡而珍贵的一生。愿绿色铺满大地，愿和平照亮人间。",c1t:"呼吁和平",c1p:"愿枪炮声停歇，愿对话代替对抗，让和平成为全人类共同的语言。",c2t:"珍惜生命",c2p:"生命只有一次。珍惜自己，也珍惜他人的生命，是文明最基本的底线。",c3t:"远离战争",c3p:"没有谁是战争的赢家。远离战争，守护家园，让孩子在阳光下长大。",footer:"PEACE FOR THE WORLD · 让和平照亮每一个角落"},
+de:{name:"Deutsch",title:"Weltfrieden",slogan:"Schätze das Leben · Meide den Krieg",intro:"Jedes Leben verdient es, sanft behandelt zu werden. Der Krieg raubt das Lachen der Kinder, die Umarmung der Mutter und das Licht der Heimat; der Frieden bewahrt das gewöhnliche und kostbare Leben jedes Menschen. Möge Grün die Erde bedecken und Frieden die Welt erleuchten.",c1t:"Für den Frieden",c1p:"Mögen die Waffen schweigen und der Dialog die Konfrontation ersetzen, damit Frieden zur gemeinsamen Sprache der Menschheit wird.",c2t:"Leben schätzen",c2p:"Wir leben nur einmal. Das eigene und das Leben anderer zu schätzen ist die grundlegendste Grenze der Zivilisation.",c3t:"Krieg meiden",c3p:"Niemand gewinnt einen Krieg. Halte dich vom Krieg fern, schütze die Heimat und lass Kinder im Sonnenschein aufwachsen.",footer:"PEACE FOR THE WORLD · Frieden für jeden Winkel der Erde"},
+fr:{name:"Français",title:"Paix dans le monde",slogan:"Chéris la vie · Éloigne-toi de la guerre",intro:"Chaque vie mérite d'être traitée avec douceur. La guerre emporte le rire des enfants, l'étreinte des mères et la lumière du foyer ; la paix protège la vie ordinaire et précieuse de chacun. Que le vert recouvre la terre et que la paix illumine le monde.",c1t:"Appel à la paix",c1p:"Que les armes se taisent et que le dialogue remplace l'affrontement, pour que la paix devienne la langue commune de l'humanité.",c2t:"Chérir la vie",c2p:"On ne vit qu'une fois. Chérir sa vie et celle des autres est la limite la plus fondamentale de la civilisation.",c3t:"Loin de la guerre",c3p:"Personne ne gagne une guerre. Éloigne-toi de la guerre, protège ton foyer et laisse les enfants grandir au soleil.",footer:"PEACE FOR THE WORLD · Que la paix illumine chaque coin du monde"},
+it:{name:"Italiano",title:"Pace nel mondo",slogan:"Ama la vita · Allontanati dalla guerra",intro:"Ogni vita merita di essere trattata con dolcezza. La guerra porta via il sorriso dei bambini, l'abbraccio delle madri e la luce della casa; la pace custodisce la vita ordinaria e preziosa di ogni persona. Che il verde copra la terra e la pace illumini il mondo.",c1t:"Appello alla pace",c1p:"Che le armi tacciano e il dialogo sostituisca lo scontro, perché la pace diventi la lingua comune dell'umanità.",c2t:"Amare la vita",c2p:"Si vive una volta sola. Amare la propria vita e quella degli altri è il limite più fondamentale della civiltà.",c3t:"Lontano dalla guerra",c3p:"Nessuno vince una guerra. Allontanati dalla guerra, proteggi la tua casa e lascia che i bambini crescano al sole.",footer:"PEACE FOR THE WORLD · Che la pace illumini ogni angolo del mondo"},
+tr:{name:"Türkçe",title:"Dünya Barışı",slogan:"Hayatı Sev · Savaştan Uzak Dur",intro:"Her hayat nazikçe davranılmayı hak eder. Savaş; çocukların gülüşünü, annelerin kucağını ve yuvanın ışığını alır; barış ise her insanın sıradan ve değerli hayatını korur. Yeşillik yeryüzünü kaplasın, barış dünyayı aydınlatsın.",c1t:"Barış Çağrısı",c1p:"Silahlar sussun, diyalog çatışmanın yerini alsın ve barış insanlığın ortak dili olsun.",c2t:"Hayatı Sevmek",c2p:"Hayat bir kez yaşanır. Kendi hayatını ve başkalarının hayatını sevmek, medeniyetin en temel sınırıdır.",c3t:"Savaştan Uzak",c3p:"Savaşın kazananı yoktur. Savaştan uzak dur, yuvanı koru ve çocukların güneş altında büyümesine izin ver.",footer:"PEACE FOR THE WORLD · Barış dünyanın her köşesini aydınlatsın"},
+ru:{name:"Русский",title:"Мир во всём мире",slogan:"Цени жизнь · Держись подальше от войны",intro:"Каждая жизнь заслуживает бережного отношения. Война отнимает детский смех, материнские объятия и свет родного дома; мир хранит обычную и драгоценную жизнь каждого человека. Пусть зелень покроет землю, а мир осветит человечество.",c1t:"Призыв к миру",c1p:"Пусть замолчат орудия, а диалог заменит противостояние, чтобы мир стал общим языком человечества.",c2t:"Ценить жизнь",c2p:"Жизнь даётся один раз. Ценить свою жизнь и жизнь других — самая основная граница цивилизации.",c3t:"Подальше от войны",c3p:"В войне нет победителей. Держись подальше от войны, защищай дом и дай детям расти под солнцем.",footer:"PEACE FOR THE WORLD · Пусть мир осветит каждый уголок Земли"}
+};
+const bar=document.getElementById('langs');
+Object.keys(T).forEach(k=>{
+  const b=document.createElement('button'); b.textContent=T[k].name; b.dataset.lang=k;
+  b.onclick=()=>setLang(k); bar.appendChild(b);
+});
+function setLang(k){
+  const t=T[k];
+  ['title','slogan','intro','c1t','c1p','c2t','c2p','c3t','c3p','footer'].forEach(id=>{
+    document.getElementById(id).textContent=t[id];
+  });
+  document.title=t.title+' · '+t.slogan;
+  document.documentElement.lang=k;
+  bar.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.lang===k));
+}
+setLang('zh');
+</script>
+</body>
+</html>
